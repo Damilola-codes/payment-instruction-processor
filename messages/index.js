@@ -1,3 +1,3 @@
 const AuthenticationMessages = require('./authentication');
 
-module.exports = { AuthenticationMessages };
+module.exports = { AuthenticationMessages, payment: require('./payment') };
