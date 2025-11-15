@@ -1,5 +1,5 @@
 const validator = require('@app-core/validator');
-const { appLogger, throwAppError, ERROR_CODE } = require('@app-core/errors');
+const { throwAppError, ERROR_CODE } = require('@app-core/errors');
 
 const Messages = require('@app/messages/payment');
 
@@ -44,7 +44,7 @@ async function parseInstruction(serviceData, options = {}) {
       lastIndex = idx;
     }
 
-    if (isNaN(amount) || amount <= 0) {
+    if (Number.isNaN(amount) || amount <= 0) {
       throwAppError(Messages.INVALID_AMOUNT, ERROR_CODE.INVLDDATA);
     }
 
@@ -81,7 +81,8 @@ async function parseInstruction(serviceData, options = {}) {
               : acc.balance,
       })),
     };
-  } catch (error) {
+  } 
+  catch (error) {
     throw error;
   }
 
